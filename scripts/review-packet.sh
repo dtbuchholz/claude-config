@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build or verify a frozen code-review packet. Shared by the Claude and Codex review skills
-# (pr-review, review-and-fix, agent-review, and the Codex deep pipeline) so scope detection,
+# (pr-review, review-and-fix, and the Codex deep pipeline) so scope detection,
 # untracked-file handling, lockfile filtering, and hashing behave the same everywhere.
 set -euo pipefail
 

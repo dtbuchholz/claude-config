@@ -17,7 +17,6 @@ Before using this configuration, ensure you have the following installed:
 | [Prettier](https://prettier.io/)                 | Code formatter             | Installed via `pnpm install`           |
 | [GitHub CLI](https://cli.github.com/)            | PR creation, git workflows | `brew install gh` then `gh auth login` |
 | [gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanning            | `brew install gitleaks`                |
-| [QMD](https://github.com/tobilu/qmd)             | Semantic search over docs  | `npm install -g @tobilu/qmd`           |
 
 ### Optional (for notifications)
 
@@ -55,50 +54,22 @@ Before using this configuration, ensure you have the following installed:
 Skills provide contextual knowledge that Claude uses automatically based on your task, or can be
 invoked directly with `/skill-name`.
 
-| Skill                 | Purpose                                                                          |
-| --------------------- | -------------------------------------------------------------------------------- |
-| `adjudicate`          | Adjudicate external review feedback and apply accepted fixes                     |
-| `agent-browser`       | Browser automation using Vercel's agent-browser CLI                              |
-| `agent-review`        | Fresh-context secondary review (Codex/Claude), then adjudicate                   |
-| `analyze-data`        | Data analysis with parallel EDA agents                                           |
-| `api-design`          | REST/GraphQL API design conventions                                              |
-| `autoresearch`        | Autonomous experiment loop for an optimization target                            |
-| `clean-gone`          | Clean up git branches deleted on remote                                          |
-| `commit`              | Create git commit with conventional format                                       |
-| `commit-push-pr`      | Stage, commit, push, and create PR in one workflow                               |
-| `data-science`        | Data science methodology and workflows                                           |
-| `debugging`           | Systematic debugging and error analysis                                          |
-| `deepen-plan`         | Enhance plans with parallel research agents                                      |
-| `deslop`              | Remove AI-generated code slop from changes                                       |
-| `documentation`       | Code comments, docstrings, READMEs                                               |
-| `explain`             | Explain code execution and dependencies                                          |
-| `fresh-eyes`          | Walk a repo as a new dev: verify docs, setup, commands                           |
-| `git-workflow`        | Conventional commits, branching, PR best practices                               |
-| `git-worktree`        | Manage git worktrees for parallel development                                    |
-| `init-repo`           | Initialize or audit repos (starter/standard/hardened/audit; JS/TS, Python, Rust) |
-| `leftoff`             | Find where work left off across Claude/Codex sessions                            |
-| `memory-rollup`       | Review, prune, and consolidate memory files                                      |
-| `performance`         | Performance optimization and profiling                                           |
-| `plan-review`         | Challenge and review a plan before implementation                                |
-| `pr-review`           | Multi-agent PR review (up to 7 reviewers, chosen to fit the diff)                |
-| `project-history`     | Reconstruct project timeline or evaluate process docs                            |
-| `quick-review`        | Single-pass comprehensive review for small changes (no subagents)                |
-| `qmd`                 | Semantic search across memory, skills, conversations via QMD                     |
-| `quant-strategy-eval` | Evaluate trading strategies (Sharpe, drawdown, etc.)                             |
-| `ralph-loop`          | Autonomous development loop with fresh context                                   |
-| `repo-docs`           | Bootstrap or audit agent-focused repo docs (tooling-agnostic)                    |
-| `review-and-fix`      | Fresh-context review then apply fixes                                            |
-| `security`            | OWASP top 10, input validation, secrets management                               |
-| `sync`                | Sync current branch with main/master                                             |
-| `testing`             | TDD, testing pyramid, language-specific test patterns                            |
-| `watch-video`         | Extract frames from a video file to view and analyze                             |
+| Skill            | Purpose                                                                          |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `adjudicate`     | Adjudicate external review feedback and apply accepted fixes                     |
+| `commit`         | Create git commit with conventional format                                       |
+| `deslop`         | Remove AI-generated code slop from changes                                       |
+| `fresh-eyes`     | Walk a repo as a new dev: verify docs, setup, commands                           |
+| `init-repo`      | Initialize or audit repos (starter/standard/hardened/audit; JS/TS, Python, Rust) |
+| `pr-review`      | Multi-agent PR review (up to 7 reviewers, chosen to fit the diff)                |
+| `review-and-fix` | Fresh-context review then apply fixes                                            |
 
 ### Review packet builder (`scripts/review-packet.sh`)
 
-Shared by `pr-review`, `review-and-fix`, `agent-review`, and the Codex `pr-review --deep` pipeline.
-It picks the review scope, includes untracked files, excludes lockfiles (opt-in with
-`--include-lockfiles`), writes a read-only packet with its SHA-256, and `verify` detects checkout
-drift during a review. Tests: `bash scripts/tests/review-packet.test.sh`.
+Shared by `pr-review`, `review-and-fix`, and the Codex `pr-review --deep` pipeline. It picks the
+review scope, includes untracked files, excludes lockfiles (opt-in with `--include-lockfiles`),
+writes a read-only packet with its SHA-256, and `verify` detects checkout drift during a review.
+Tests: `bash scripts/tests/review-packet.test.sh`.
 
 ### Agents (`agents/`)
 
@@ -131,10 +102,9 @@ Native git hooks managed by [Husky](https://typicode.github.io/husky/), installe
 
 Pre-built plugins from the official marketplace:
 
-| Plugin            | What it provides                                |
-| ----------------- | ----------------------------------------------- |
-| `feature-dev`     | 7-phase structured feature development workflow |
-| `frontend-design` | Distinctive, production-grade UI design         |
+| Plugin        | What it provides                                |
+| ------------- | ----------------------------------------------- |
+| `feature-dev` | 7-phase structured feature development workflow |
 
 ### Hook Configuration (in `settings.json`)
 
@@ -149,11 +119,10 @@ Pre-built plugins from the official marketplace:
 `PreToolUse` hooks above are the guardrails: pushes to `main`/`master` and edits to lockfiles or
 `.git/` are blocked regardless of permissions.
 
-### Skill overrides (in `settings.json`)
+### Skill sync
 
-`skillOverrides` hides the claude.ai-synced copy of `quant-strategy-eval`, which duplicates the
-version-controlled one in `skills/`. Skills synced from claude.ai land in `skills/synced/`, which
-the CLI manages and `.gitignore` excludes.
+`syncClaudeAiSkills` is disabled in `settings.json` to keep claude.ai skills out of terminal
+sessions.
 
 ## Configuration Files
 

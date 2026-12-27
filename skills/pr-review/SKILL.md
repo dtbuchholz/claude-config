@@ -3,7 +3,7 @@ name: pr-review
 description:
   Comprehensive multi-agent PR review with up to 7 specialist reviewers (code, security, error
   handling, tests, types, comments, simplification), selected to fit the diff. Use for large or
-  high-risk changes; use /quick-review for small ones.
+  high-risk changes.
 argument-hint:
   "[aspects...] [range:<r>|base:<ref>|uncommitted] [plan:<path>] [lockfiles] [sequential]"
 ---
